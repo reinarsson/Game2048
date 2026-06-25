@@ -1,0 +1,72 @@
+{
+    "move_left_before":
+    [
+        [null, 8, 2, 2],
+        [4, 2, null, 2],
+        [null, null, null, null],
+        [null, null, null, 2]
+    ],
+    "move_left_after":
+    [
+        [8, 4, null, null],
+        [4, 4, null, null],
+        [null, null, null, null],
+        [2, null, null, null]
+    ],
+    "move_right_before":
+    [
+        [null, 8, 2, 2],
+        [4, 2, null, 2],
+        [null, null, null, null],
+        [null, null, null, 2]
+    ],
+    "move_right_after":
+    [
+        [null, null, 8, 4],
+        [null, null, 4, 4],
+        [null, null, null, null],
+        [null, null, null, 2]
+    ],
+    "move_up_before":
+    [
+        [null, 8, 2, 2],
+        [4, 2, null, 2],
+        [null, null, null, null],
+        [null, null, null, 2]
+    ],
+    "move_up_after":
+    [
+        [4, 8, 2, 4],
+        [null, 2, null, 2],
+        [null, null, null, null],
+        [null, null, null, null]
+    ],
+    "move_down_before":
+    [
+        [null, 8, 2, 2],
+        [4, 2, null, 2],
+        [null, null, null, null],
+        [null, null, null, 2]
+    ],
+    "move_down_after":
+    [
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, 8, null, 2],
+        [4, 2, 2, 4]
+    ],
+    "no_more_moves":
+    [
+        [2, 4, 2, 4],
+        [4, 2, 4, 2],
+        [2, 4, 2, 4],
+        [4, 2, 4, 2]
+    ],
+    "win_condition":
+    [
+        [2, 4, 2, 4],
+        [4, 2, 4, 2],
+        [2, 4, 2048, 4],
+        [4, 2, 4, 2]
+    ]
+}

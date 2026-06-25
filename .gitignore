@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+coverage/
+TestResults/
+**/coverage.cobertura.xml
+**/coverage.json
