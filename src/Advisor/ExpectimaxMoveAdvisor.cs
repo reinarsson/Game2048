@@ -70,8 +70,8 @@ public sealed class ExpectimaxMoveAdvisor : IMoveAdvisor
         var total = 0.0;
         foreach (var (row, col) in emptyCells)
         {
-            total += 0.75 * Expectimax(WithTile(board, row, col, 2), depth - 1, isPlayerTurn: true);
-            total += 0.25 * Expectimax(WithTile(board, row, col, 4), depth - 1, isPlayerTurn: true);
+            total += 0.75 * Expectimax(board.WithTile(row, col, 2), depth - 1, isPlayerTurn: true);
+            total += 0.25 * Expectimax(board.WithTile(row, col, 4), depth - 1, isPlayerTurn: true);
         }
 
         return total / emptyCells.Count;
@@ -87,13 +87,6 @@ public sealed class ExpectimaxMoveAdvisor : IMoveAdvisor
                 yield return (direction, next, scoreGain);
             }
         }
-    }
-
-    private static Board WithTile(Board board, int row, int col, int value)
-    {
-        var matrix = board.Matrix.Select(line => (List<int?>)[.. line]).ToList();
-        matrix[row][col] = value;
-        return new Board(matrix);
     }
 
     private static double HeuristicScore(Board board)

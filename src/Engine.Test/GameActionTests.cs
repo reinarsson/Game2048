@@ -88,28 +88,11 @@ public class GameActionTests
             [2, 2, 2, 2],
             [2, 2, 2, null],
         ]);
-        var before = board.Matrix.Select(row => row.ToList()).ToList();
+        var (row, col) = Assert.Single(board.EmptyCells());
 
-        GameAction.SpawnMove(board);
+        var result = GameAction.SpawnMove(board);
 
-        int? spawnedValue = null;
-        var changedCells = 0;
-        for (int row = 0; row < Board.Size; row++)
-        {
-            for (int col = 0; col < Board.Size; col++)
-            {
-                if (before[row][col] == board[row, col])
-                {
-                    continue;
-                }
-
-                changedCells++;
-                spawnedValue = board[row, col];
-            }
-        }
-
-        Assert.Equal(1, changedCells);
-        Assert.True(spawnedValue == 2 || spawnedValue == 4);
+        Assert.True(result[row, col] == 2 || result[row, col] == 4);
     }
 
     [Fact]
@@ -118,5 +101,20 @@ public class GameActionTests
         var board = TestFixtures.GetBoard("no_more_moves");
 
         Assert.ThrowsAny<ArgumentException>(() => GameAction.SpawnMove(board));
+    }
+
+    [Theory]
+    [InlineData(Direction.Left, "move_left_before")]
+    [InlineData(Direction.Right, "move_right_before")]
+    [InlineData(Direction.Up, "move_up_before")]
+    [InlineData(Direction.Down, "move_down_before")]
+    public void Move_DoesNotMutateInputBoard(Direction direction, string beforeKey)
+    {
+        var original = TestFixtures.GetBoard(beforeKey);
+        var snapshot = TestFixtures.GetBoard(beforeKey);
+
+        GameAction.Move(original, direction);
+
+        Assert.Equal(snapshot.Matrix, original.Matrix);
     }
 }

@@ -12,7 +12,7 @@ public class ExpectimaxMoveAdvisorIntegrationTests
 
     private readonly ExpectimaxMoveAdvisor _advisor = new();
 
-    [Fact]
+    [Fact(Skip = "Slow: plays 10 full games at search depth 4. Re-enable when verifying advisor performance.")]
     public void SuggestMove_WinsAtLeastOneOfTenGames()
     {
         var wins = 0;

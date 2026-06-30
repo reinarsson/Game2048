@@ -11,11 +11,11 @@ public static class GameAction
 
     public static Board Move(Board board, Direction direction, out int scoreGain)
     {
-        Board transformedBoard = Normalize(board, direction);
+        var transformedBoard = Normalize(board, direction);
 
-        scoreGain = MergeBoard(transformedBoard);
+        (var newBoard, scoreGain) = MergeBoard(transformedBoard);
 
-        return Denormalize(transformedBoard, direction);
+        return Denormalize(newBoard, direction);
     }
 
     public static Board SpawnInitialize()
@@ -40,12 +40,13 @@ public static class GameAction
         return new(matrix);
     }
 
-    public static void SpawnMove(Board board)
+    public static Board SpawnMove(Board board)
     {
         var emptyCells = board.EmptyCells();
         var (row, col) = emptyCells[Random.Shared.Next(emptyCells.Count)];
+        var value = Random.Shared.NextDouble() < LowTileSpawnProbability ? LowTileValue : HighTileValue;
 
-        board[row, col] = Random.Shared.NextDouble() < LowTileSpawnProbability ? LowTileValue : HighTileValue;
+        return board.WithTile(row, col, value);
     }
 
     private static List<int?> RandomizeRow()
@@ -68,7 +69,7 @@ public static class GameAction
         Direction.Up => Transpose(board),
         Direction.Down => ReverseRows(Transpose(board)),
         Direction.Right => ReverseRows(board),
-        _ => Clone(board),
+        _ => board,
     };
 
     private static Board Denormalize(Board transformedBoard, Direction direction) => direction switch
@@ -78,16 +79,6 @@ public static class GameAction
         Direction.Right => ReverseRows(transformedBoard),
         _ => transformedBoard,
     };
-
-    private static Board Clone(Board board)
-    {
-        List<List<int?>> newMatrix = new(Board.Size);
-        foreach (var row in board.Matrix)
-        {
-            newMatrix.Add([.. row]);
-        }
-        return new Board(newMatrix);
-    }
 
     private static Board ReverseRows(Board board)
     {
@@ -132,25 +123,21 @@ public static class GameAction
         return scoreGain;
     }
 
-    private static int MergeBoard(Board board)
+    private static (Board, int) MergeBoard(Board board)
     {
         var scoreGain = 0;
+        List<List<int?>> newMatrix = new(Board.Size);
+
         foreach (var row in board.Matrix)
         {
             var values = row.Where(value => value != null).ToList();
 
-            if (values.Count == 0)
-            {
-                continue;
-            }
-
             scoreGain += MergeList(values);
 
-            for (int i = 0; i < Board.Size; i++)
-            {
-                row[i] = values.ElementAtOrDefault(i);
-            }
+            values.AddRange(Enumerable.Repeat((int?)null, Board.Size - values.Count));
+            newMatrix.Add(values);
         }
-        return scoreGain;
+
+        return (new(newMatrix), scoreGain);
     }
 }

@@ -22,7 +22,7 @@ public sealed class Game
 
         if (!previousBoard.HasSameValues(Board))
         {
-            GameAction.SpawnMove(Board);
+            Board = GameAction.SpawnMove(Board);
         }
 
         Status = Board.Evaluate();
