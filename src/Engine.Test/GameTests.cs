@@ -70,7 +70,7 @@ public class GameTests
     [Fact]
     public void Move_SetsStatusToWon_WhenTileReaches2048()
     {
-        Game game = new(TestFixtures.GetBoard("win_condition"));
+        Game game = new(TestFixtures.GetBoard("one_move_from_win"));
 
         game.Move(Direction.Left);
 

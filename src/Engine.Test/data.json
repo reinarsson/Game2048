@@ -68,5 +68,12 @@
         [4, 2, 4, 2],
         [2, 4, 2048, 4],
         [4, 2, 4, 2]
+    ],
+    "one_move_from_win":
+    [
+        [1024, 1024, null, null],
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, null, null, null]
     ]
 }

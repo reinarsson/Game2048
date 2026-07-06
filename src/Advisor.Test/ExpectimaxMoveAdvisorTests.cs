@@ -33,7 +33,7 @@ public class ExpectimaxMoveAdvisorTests
     }
 
     [Fact]
-    public void SuggestMove_NeverSuggestsANoOpMove()
+    public void SuggestMove_ReturnsAValidMove()
     {
         Board board = new([
             [null, 8, 2, 2],
@@ -47,6 +47,40 @@ public class ExpectimaxMoveAdvisorTests
         Assert.NotNull(direction);
         var result = GameAction.Move(board, direction.Value);
         Assert.False(result.HasSameValues(board));
+    }
+
+    [Fact]
+    public void SuggestMove_NeverSuggestsANoOpMove()
+    {
+        // Left and Up are no-ops on this board (tiles already pushed left and up).
+        // Right and Down are the only valid moves.
+        Board board = new([
+            [2, 4, null, null],
+            [null, null, null, null],
+            [null, null, null, null],
+            [null, null, null, null],
+        ]);
+
+        var direction = _advisor.SuggestMove(board);
+
+        Assert.NotNull(direction);
+        var result = GameAction.Move(board, direction.Value);
+        Assert.False(result.HasSameValues(board));
+    }
+
+    [Fact]
+    public void SuggestMove_SuggestsWinningMove_WhenOneMoveAwayFrom2048()
+    {
+        Board board = new([
+            [1024, 1024, null, null],
+            [null, null, null, null],
+            [null, null, null, null],
+            [null, null, null, null],
+        ]);
+
+        var direction = _advisor.SuggestMove(board);
+
+        Assert.True(direction == Direction.Left || direction == Direction.Right);
     }
 
     [Fact]

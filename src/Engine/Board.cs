@@ -21,7 +21,6 @@ public sealed class Board
     public int? this[int row, int col]
     {
         get => Matrix[row][col];
-        set => Matrix[row][col] = value;
     }
 
     public static int Size => _size;

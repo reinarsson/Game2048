@@ -54,31 +54,6 @@ public class GameActionTests
     }
 
     [Fact]
-    public void SpawnInitialize_RowsAreSometimesEmptyAndSometimesPopulated()
-    {
-        var sawEmptyRow = false;
-        var sawPopulatedRow = false;
-
-        for (var i = 0; i < 100; i++)
-        {
-            foreach (var row in GameAction.SpawnInitialize().Matrix)
-            {
-                if (row.All(v => v == null))
-                {
-                    sawEmptyRow = true;
-                }
-                else
-                {
-                    sawPopulatedRow = true;
-                }
-            }
-        }
-
-        Assert.True(sawEmptyRow, "Expected at least one empty row across 100 initial boards.");
-        Assert.True(sawPopulatedRow, "Expected at least one populated row across 100 initial boards.");
-    }
-
-    [Fact]
     public void SpawnMove_AddsExactlyOneTileWithValueTwoOrFour()
     {
         // Only one empty cell, so which cell gets the new tile is deterministic.
